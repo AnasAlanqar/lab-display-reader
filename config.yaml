@@ -1,0 +1,17 @@
+# ---------------------------------------------------------------
+# Camera: this is the ONLY thing you touch to switch USB <-> CSI.
+# ---------------------------------------------------------------
+camera:
+  mode: usb          # "usb" (UVC webcam) or "csi" (Pi camera ribbon module)
+  device: /dev/video0 # only used when mode: usb — check with: v4l2-ctl --list-devices
+  csi_index: 0        # only used when mode: csi — 0 or 1 if two CSI cameras
+  width: 1280
+  height: 720
+  fps: 30
+
+ocr:
+  model_path: models/en_PP-OCRv5_mobile_rec.onnx
+  dict_path: models/ppocrv5_dict.txt
+
+stabilizer:
+  alpha: 0.35   # exponential smoothing factor for shake compensation
